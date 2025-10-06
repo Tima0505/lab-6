@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+        <h1 class="text-2xl font-bold mb-6 text-center">Авторизация</h1>
+        <div id="auth-form">
+            <div class="mb-4">
+                <label for="login" class="block text-sm font-medium text-gray-700">Логин</label>
+                <input type="text" id="login" class="mt-1 p-2 w-full border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Введите логин">
+            </div>
+            <div class="mb-6">
+                <label for="password" class="block text-sm font-medium text-gray-700">Пароль</label>
+                <input type="password" id="password" class="mt-1 p-2 w-full border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Введите пароль">
+            </div>
+            <button onclick="authorize()" class="w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600 transition">Войти</button>
+        </div>
+        <p id="message" class="mt-4 text-center text-sm"></p>
+    </div>
+
+    <script>
+        const users = [
+            { login: "user1", password: "pass1", name: "Алексей" },
+            { login: "user2", password: "pass2", name: "Мария" },
+            { login: "user3", password: "pass3", name: "Иван" },
+            { login: "user4", password: "pass4", name: "Екатерина" },
+            { login: "user5", password: "pass5", name: "Дмитрий" },
+            { login: "user6", password: "pass6", name: "Анна" }
+        ];
+
+        function authorize() {
+            const login = document.getElementById('login').value;
+            const password = document.getElementById('password').value;
+            const message = document.getElementById('message');
+
+            const user = users.find(u => u.login === login && u.password === password);
+
+            if (user) {
+                message.innerHTML = `Добро пожаловать, ${user.name}!`;
+                message.className = 'mt-4 text-center text-sm text-green-600';
+            } else {
+                message.innerHTML = 'Ошибка: неверный логин или пароль';
+                message.className = 'mt-4 text-center text-sm text-red-600';
+            }
+        }
+    </script>
+</body>
+</html>
